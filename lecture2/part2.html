@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <div id ="x" class="parent">
+        <div class="day">monday</div>
+        <div class="day">tuesday</div>
+        <div class="day">wednesday</div>
+        <div class="day">thursday</div>
+        <div class="day">friday</div>
+        <div class="day">saturday</div>
+    </div>
+</body>
+   <script>
+    document.getElementById('x')
+    document.getElementsByClassName('x')
+    
+        //parent element ko select karo aur pata lagao kaun kaun si values apke pass aati
+        const parent = document.querySelector('.parent')
+        console.log(parent);
+        //parent ke aapko kitne children mile hai
+        console.log(parent.children[1].innerHTML);
+
+        //html collection mil gaya hai to loop laga sakte hai par pahle array me convert karna padega
+        // par laga sakte hai/
+        //par classic for  loop to chlega hi 
+        for(let i =0 ; i < parent.children.length ; i++) {
+            console.log(parent.children[i].innerHTML)
+        }
+        //parent hai uske children ko access kar sakte hai aur suppose kariye first children hi lelete hai
+        parent.children[1].style.color= "orange"
+        parent.children[0].style.color= "yellow"
+        console.log(parent);
+        //parent aapjko mila hua hai uske andar children hi property nahi hoti uske amdar aur bhi property hoti hai
+        console.log(parent.firstElementChild)
+        console.log(parent.lastElementChild)
+        //apke pass sabse phahela element aa jayega for eg:-> monday 
+        //apke pass sabselast element aa jayega for eg:-> saturday
+
+
+
+        //ham child se parent pe bhi move kar sakte hai jese
+        const dayone = document.querySelector('.day')
+        console.log(dayone)
+        //ye bhout hard process hai computer ke liye to ham ek parent element bana lete hai 
+        console.log(dayone.parentElement);
+        //bhai ke pass bhi ja skate hai
+        console.log(dayone.nextElementSibling); // tuesday
+
+        console.log("NODES", parent.childNodes);
+        // issse pata chalta hai ki browser kitna aur kese kar raha hai
+        //aur batata hai ktne nodes hai
+
+        //ye sab jo kiya hai vo transversing ho gayi parent se child child de parent ye sab
+        
+    </script>
+</html>

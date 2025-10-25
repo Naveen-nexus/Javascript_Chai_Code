@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>chai aur code and DOM</title>
+</head>
+<body style="background-color: #212121; color: white;">
+    <ul class="language">
+        <li>javscript</li>
+    </ul>
+</body>
+<script>
+    //method 1
+    function addlanguage(langName){
+        //is function ko desin kese karoge
+        //1=> list item create karna sabse phale 
+        // 2=> jo ul hai usko selct karna hai uske andar li ko append karna hai
+        const li = document.createElement('li')
+        //list item me value bhi add karni hai
+        //kese add karna hai uske innerhtml me add kardo
+        li.innerHTML = `${langName}` //ye sab hawa me hai
+        //attach karna hai kese karna hi
+        //sabse phale select karna padega
+        document.querySelector('.language').appendChild(li) //kuch nahi hoga ye sirf function ki defination hai
+    }
+    addlanguage("python")
+    addlanguage("java")
+
+    //method 2 isme bhi value add kari  // this is good
+    function addoptilanguage(langName){
+        // step-1
+        const li = document.createElement('li')
+        //step-2
+        li.appendchild(document.createTextNode(langName))
+        //hamne ek li liya uske andar append child kiya kaun sa child append karwaya ek naya textnode create kiya aur direct uske andar inject kar diya
+        document.querySelector('.language').append(li)
+    }
+    addoptilanguage('golang')
+
+
+
+    //Edit example 1
+    const secondlang = document.querySelector("li:nth-child(2)")
+    const newli = document.createElement('li')
+    //textcontent add karna hai
+    newli.textContent = "mojo" //ye to sab hawa me hai
+    secondlang.replaceWith(newli)
+
+    //important
+    //hamne sabse se phale secondlang select kara to ye pura li select ho gayi baad me hamne innerhtml ki jagah naya pura element banate hai usko append karwate hai abki baar queryselector jo ke sab kar rahe the ye sab na kare direct replace kar de
+
+    //Edit example 2
+    const firstlang = document.querySelector("li:first-child")
+    //firstlang ki values ko chanage karna hai
+    firstlang.outerHTML = '<li>Typescript</li>'
+
+    //Remove
+    const lastlang= document.querySelector('li:last-child')
+    langName.remove()
+</script>
+</html>
